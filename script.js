@@ -6,14 +6,21 @@ document.addEventListener('DOMContentLoaded', function () {
   // Function to handle the animation when the element is in view
   const handleAnimation = (entries, observer) => {
     entries.forEach(entry => {
+      const element = entry.target;
+      
       if (entry.isIntersecting) {
         // Add animation class when element comes into view
-        const element = entry.target;
-        element.classList.add('in-view');
+        
+        if (element.classList.contains('in-view') || element.dataset.animating === 'true') return;
+        element.dataset.animating = 'true';
 
         // Set animation delay (optional based on custom data attribute)
         const delay = element.getAttribute('data-animate-delay') || '0s';
-        element.style.animationDelay = delay;
+        const delayMs = parseFloat(delay) * 1000;
+        
+        element.animationTimeout = setTimeout(() => {
+          element.classList.add('in-view');
+        }, delayMs);
       }
     });
   };
@@ -112,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function() {
           radius: Math.random() * 3 + 1,
           vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 1) * 0.5 - 0.2,
           baseAlpha: Math.random() * 0.5 + 0.2,
-          color: Math.random() > 0.5 ? '94, 33, 55' : '173, 46, 74',
+          color: Math.random() > 0.5 ? '20, 23, 31' : '74, 78, 92',
           pulseSpeed: Math.random() * 0.05 + 0.01,
           angle: Math.random() * Math.PI * 2
         });
@@ -143,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function() {
           x: Math.random() * width, y: Math.random() * height,
           r: Math.random() * 150 + 50,
           vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
-          color: Math.random() > 0.5 ? '94, 33, 55' : '119, 182, 172'
+          color: Math.random() > 0.5 ? '20, 23, 31' : '74, 78, 92' 
         });
       }
     }
@@ -188,9 +195,8 @@ document.addEventListener("DOMContentLoaded", function() {
           if (dist < 120) {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(173, 46, 74, ${(1 - dist / 120) * 0.3})`;
+            ctx.strokeStyle = `rgba(244, 241, 235, ${(1 - dist / 120) * 0.3})`;
             ctx.lineWidth = 1;
-            ctx.stroke();
           }
         }
       }
@@ -200,11 +206,10 @@ document.addEventListener("DOMContentLoaded", function() {
         if (p.y < 0 || p.y > height) p.vy *= -1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(94, 33, 55, ${p.alpha})`;
+        ctx.fillStyle = `rgba(244, 241, 235, ${p.alpha})`;
         ctx.fill();
       });
-    } 
-    else if (pageType === 'projects') {
+    } else if (pageType === 'projects') {
       // Projects: Floating Triangles
       particles.forEach(p => {
         p.x += p.vx; p.y += p.vy; p.angle += p.vAngle;
@@ -217,7 +222,7 @@ document.addEventListener("DOMContentLoaded", function() {
         ctx.beginPath();
         ctx.moveTo(0, -p.size); ctx.lineTo(p.size, p.size); ctx.lineTo(-p.size, p.size);
         ctx.closePath();
-        ctx.strokeStyle = 'rgba(94, 33, 55, 0.5)';
+        ctx.strokeStyle = 'rgba(244, 241, 235, 0.5)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();

@@ -15,7 +15,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     </head>
-    <body>
+    <body class="dark-theme">
         <div class="main">
             <header>
                 <img src="images/logo.png" class="logo" alt="Logo">
@@ -33,41 +33,48 @@
 
             <section id="about" class="section-padding"> 
                 <div class="section-header text-center">
-                    <h2 class="section-title animate" data-animate-delay="0.1s">WHO AM I?</h2>
+                    <h2 class="section-title animate" data-animate-delay="0.1s">PROFESSIONAL PROFILE</h2>
                 </div>
                 
-                <div class="about-section animate" data-animate-delay="0.2s" style="display: flex; gap: 50px; align-items: center; margin-top: 50px; margin-bottom: 60px; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="images/PIC5.jpg" alt="The Developer" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <!-- SECTION 1: THE DEVELOPER -->
+                <div class="about-section" style="display: flex; gap: 50px; align-items: center; margin-top: 50px; margin-bottom: 60px; flex-wrap: wrap;">
+                    <div class="about-img-wrapper animate" data-animate-delay="0.1s" style="flex: 1; min-width: 300px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <img src="images/PIC1.jpg" alt="QA & PM Aspirant" class="about-img" style="width: 100%; display: block;">
                     </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <h3 style="font-size: 32px; color: var(--accent); margin-bottom: 20px;"><i class='bx bx-user'></i> The Developer</h3>
-                        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">Technology has been my playground since childhood. As an IT student at Pamantasan ng Lungsod ng Valenzuela, I am actively exploring the depths of software development. Whether I'm building predictive performance systems or leading my development team, my goal is to craft clean, secure, and responsive digital solutions.</p>
+                    <div class="animate" data-animate-delay="0.3s" style="flex: 1.5; min-width: 300px;">
+                        <h3 style="font-size: 32px; color: var(--accent); margin-bottom: 20px;"><i class='bx bx-target-lock'></i> QA & Project Management Aspirant</h3>
+                        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">I am a dedicated IT student at Pamantasan ng Lungsod ng Valenzuela, driven by a profound interest in Quality Assurance and Project Management. I strive to bridge the gap between technical execution and strategic vision. By actively integrating emerging AI tools into my workflow, I optimize testing processes, enhance system reliability, and lead teams to deliver secure, highly responsive digital solutions.</p>
                     </div>
                 </div>
 
                 <hr style="border: none; border-top: 1px solid var(--border-light); margin: 50px 0;">
 
-                <div class="about-section animate" data-animate-delay="0.3s" style="display: flex; gap: 50px; align-items: center; margin-bottom: 60px; flex-wrap: wrap; flex-direction: row-reverse;">
-                    <div style="flex: 1; min-width: 300px; display: flex; gap: 20px; justify-content: center;">
-                        <img src="images/plv.jpg" alt="PLV Logo" style="width: 140px; height: 140px; object-fit: contain; background: white; border-radius: 50%; padding: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
-                        <img src="images/parada.jpg" alt="Parada Logo" style="width: 140px; height: 140px; object-fit: contain; background: white; border-radius: 50%; padding: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
+                <!-- SECTION 2: EDUCATION -->
+                <div class="about-section" style="display: flex; gap: 50px; align-items: center; margin-bottom: 60px; flex-wrap: wrap; flex-direction: row-reverse;">
+                    <div class="animate" data-animate-delay="0.1s" style="flex: 1; min-width: 300px; display: flex; gap: 20px; justify-content: center;">
+                        <div class="about-img-wrapper" style="border-radius: 50%; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.15); background: white;">
+                            <img src="images/plv.jpg" alt="PLV Logo" class="about-img" style="width: 140px; height: 140px; object-fit: contain; padding: 15px;">
+                        </div>
+                        <div class="about-img-wrapper" style="border-radius: 50%; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.15); background: white;">
+                            <img src="images/parada.jpg" alt="Parada Logo" class="about-img" style="width: 140px; height: 140px; object-fit: contain; padding: 15px;">
+                        </div>
                     </div>
-                    <div style="flex: 1.5; min-width: 300px;">
+                    <div class="animate" data-animate-delay="0.3s" style="flex: 1.5; min-width: 300px;">
                         <h3 style="font-size: 32px; color: var(--accent); margin-bottom: 20px;"><i class='bx bxs-graduation'></i> Education</h3>
-                        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">I built my academic foundation at Parada National High School under the General Academic Strand. Despite not being strictly tech-focused initially, my determination led me to pursue a Bachelor of Science in Information Technology. I am currently honing specialized knowledge in programming, system analysis, and UI/UX design.</p>
+                        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">My academic journey began at Parada National High School and matured into a specialized focus in Information Technology. I am currently honing my expertise in systems analysis, software testing methodologies, and agile project management. This comprehensive foundation empowers me to critically evaluate architectures and design user-centric, robust applications.</p>
                     </div>
                 </div>
 
                 <hr style="border: none; border-top: 1px solid var(--border-light); margin: 50px 0;">
 
-                <div class="about-section animate" data-animate-delay="0.4s" style="display: flex; gap: 50px; align-items: center; margin-bottom: 40px; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="images/buddies.jpg" alt="Discipline & Leadership" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <!-- SECTION 3: DISCIPLINE & LEADERSHIP -->
+                <div class="about-section" style="display: flex; gap: 50px; align-items: center; margin-bottom: 40px; flex-wrap: wrap;">
+                    <div class="about-img-wrapper animate" data-animate-delay="0.1s" style="flex: 1; min-width: 300px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <img src="images/buddies.jpg" alt="Discipline & Leadership" class="about-img" style="width: 100%; display: block;">
                     </div>
-                    <div style="flex: 1.5; min-width: 300px;">
+                    <div class="animate" data-animate-delay="0.3s" style="flex: 1.5; min-width: 300px;">
                         <h3 style="font-size: 32px; color: var(--accent); margin-bottom: 20px;"><i class='bx bx-shield-quarter'></i> Discipline & Leadership</h3>
-                        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">I am a proud graduate of the Reserve Officers' Training Corps (ROTC) program. This transformative experience instilled deep values of discipline, leadership, and resilience—qualities I now apply directly to managing complex software projects and leading development teams.</p>
+                        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">Graduating from the Reserve Officers' Training Corps (ROTC) program fundamentally shaped my professional ethos. The rigorous training instilled a profound sense of discipline, strategic foresight, and resilience. I channel these core leadership values to effectively orchestrate cross-functional development teams, ensuring projects are executed with precision and accountability under pressure.</p>
                     </div>
                 </div>
 
@@ -80,52 +87,115 @@
                 
                 <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px;">
                     
-                    <!-- Section 1: Technical Skills -->
-                    <div class="skill-category animate" data-animate-delay="0.3s">
+                    <!-- SECTION 4: TECH ARSENAL -->
+                    <div class="skill-category">
                         <h3 style="color: var(--accent); margin-bottom: 40px; font-size: 28px; text-align: center; letter-spacing: 2px; text-transform: uppercase;">
                             <i class="bx bx-code-block" style="font-size: 32px; vertical-align: middle; margin-right: 10px;"></i> Technical Expertise
                         </h3>
                         
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
-                            <div class="skill"><div class="skill-info"><span>HTML / CSS</span><span>90%</span></div><div class="progress-bar"><div class="progress" style="width: 90%;"></div></div></div>
-                            <div class="skill"><div class="skill-info"><span>UI/UX Design (Figma / Photoshop)</span><span>85%</span></div><div class="progress-bar"><div class="progress" style="width: 85%;"></div></div></div>
-                            <div class="skill"><div class="skill-info"><span>PC Networking</span><span>85%</span></div><div class="progress-bar"><div class="progress" style="width: 85%;"></div></div></div>
-                            <div class="skill"><div class="skill-info"><span>Database (MySQL / Supabase / SQL)</span><span>80%</span></div><div class="progress-bar"><div class="progress" style="width: 80%;"></div></div></div>
-                            <div class="skill"><div class="skill-info"><span>JavaScript</span><span>75%</span></div><div class="progress-bar"><div class="progress" style="width: 75%;"></div></div></div>
+                        <div class="animate" data-animate-delay="0.1s" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
+                            <div class="skill"><div class="skill-info"><span><i class='bx bxl-html5' style="color: var(--accent); margin-right: 8px; font-size: 20px; vertical-align: middle;"></i> Front-End (HTML/CSS)</span><span>90%</span></div><div class="progress-bar"><div class="progress" style="--target-width: 90%;"></div></div></div>
+                            <div class="skill"><div class="skill-info"><span><i class='bx bx-check-shield' style="color: var(--accent); margin-right: 8px; font-size: 20px; vertical-align: middle;"></i> Quality Assurance & Testing</span><span>85%</span></div><div class="progress-bar"><div class="progress" style="--target-width: 85%;"></div></div></div>
+                            <div class="skill"><div class="skill-info"><span><i class='bx bxl-figma' style="color: var(--accent); margin-right: 8px; font-size: 20px; vertical-align: middle;"></i> UI/UX Design & Prototyping</span><span>85%</span></div><div class="progress-bar"><div class="progress" style="--target-width: 85%;"></div></div></div>
+                            <div class="skill"><div class="skill-info"><span><i class='bx bx-network-chart' style="color: var(--accent); margin-right: 8px; font-size: 20px; vertical-align: middle;"></i> Network Architecture & Sim</span><span>85%</span></div><div class="progress-bar"><div class="progress" style="--target-width: 85%;"></div></div></div>
+                            <div class="skill"><div class="skill-info"><span><i class='bx bx-data' style="color: var(--accent); margin-right: 8px; font-size: 20px; vertical-align: middle;"></i> Database (SQL/NoSQL)</span><span>80%</span></div><div class="progress-bar"><div class="progress" style="--target-width: 80%;"></div></div></div>
+                            <div class="skill"><div class="skill-info"><span><i class='bx bxl-javascript' style="color: var(--accent); margin-right: 8px; font-size: 20px; vertical-align: middle;"></i> JavaScript & Scripting</span><span>75%</span></div><div class="progress-bar"><div class="progress" style="--target-width: 75%;"></div></div></div>
                         </div>
                     </div>
                     
-                    <!-- Section 2: Professional Skills -->
-                    <div class="skill-category animate" data-animate-delay="0.4s">
+                    <!-- SECTION 5: PROFESSIONAL SKILLS -->
+                    <div class="skill-category">
                         <h3 style="color: var(--accent); margin-bottom: 40px; font-size: 28px; text-align: center; letter-spacing: 2px; text-transform: uppercase;">
                             <i class="bx bx-bulb" style="font-size: 32px; vertical-align: middle; margin-right: 10px;"></i> Professional Skills
                         </h3>
                         
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-brain" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Quick Learner</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-time" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Time Management</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-group" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Teamwork</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-laptop" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Digital Literacy</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-message-rounded-dots" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Communication</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-trending-up" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Adaptability</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-search-alt" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Problem Solving</div></div>
-                            <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-light)'"><i class="bx bx-shield-quarter" style="color: var(--accent); font-size: 40px; margin-bottom: 15px;"></i><div style="font-size: 16px; font-weight: 600;">Leadership</div></div>
+                        <div class="animate" data-animate-delay="0.1s" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                            <div class="pro-skill-card">
+                                <i class="bx bx-shield-quarter"></i>
+                                <h4>Strategic Leadership</h4>
+                                <p>Guiding teams with clear objectives, agile methodologies, and proactive risk management.</p>
+                            </div>
+                            <div class="pro-skill-card">
+                                <i class="bx bx-search-alt"></i>
+                                <h4>Quality Assurance Focus</h4>
+                                <p>Meticulous attention to detail in identifying, documenting, and resolving system vulnerabilities.</p>
+                            </div>
+                            <div class="pro-skill-card">
+                                <i class="bx bx-brain"></i>
+                                <h4>Adaptive Problem Solving</h4>
+                                <p>Leveraging analytical thinking and AI-driven tools to navigate and solve complex technical challenges.</p>
+                            </div>
+                            <div class="pro-skill-card">
+                                <i class="bx bx-time"></i>
+                                <h4>Agile Time Management</h4>
+                                <p>Efficiently prioritizing tasks to consistently meet strict project deadlines without compromising quality.</p>
+                            </div>
+                            <div class="pro-skill-card">
+                                <i class="bx bx-message-rounded-dots"></i>
+                                <h4>Effective Communication</h4>
+                                <p>Articulating complex technical concepts clearly to both development teams and key stakeholders.</p>
+                            </div>
+                            <div class="pro-skill-card">
+                                <i class="bx bx-group"></i>
+                                <h4>Collaborative Teamwork</h4>
+                                <p>Fostering an inclusive and synergistic environment that maximizes collective productivity and innovation.</p>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Section 3: Tech Stack / Tools -->
-                    <div class="skill-category animate" data-animate-delay="0.5s">
+                    <!-- SECTION 6: TECH STACK TOOLS -->
+                    <div class="skill-category">
                         <h3 style="color: var(--accent); margin-bottom: 40px; font-size: 28px; text-align: center; letter-spacing: 2px; text-transform: uppercase;">
                             <i class="bx bx-wrench" style="font-size: 32px; vertical-align: middle; margin-right: 10px;"></i> Tech Stack / Tools
                         </h3>
-                        <div style="background: var(--card-bg); border: 1px solid var(--border-light); padding: 40px; border-radius: 16px; text-align: center;">
-                            <div class="skill-icons" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
-                                <i class="fa-brands fa-html5" title="HTML5"></i>
-                                <i class="fa-brands fa-css3-alt" title="CSS3"></i>
-                                <i class="fa-brands fa-js" title="JavaScript"></i>
-                                <i class="fa-brands fa-figma" title="Figma"></i>
-                                <i class="fa-solid fa-database" title="Database"></i>
-                                <i class="fa-solid fa-network-wired" title="Networking"></i>
+                        <div class="animate" data-animate-delay="0.1s" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px;">
+                            <div class="tool-card">
+                                <i class="fa-brands fa-html5"></i>
+                                <span>HTML5</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-css3-alt"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-js"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-figma"></i>
+                                <span>Figma</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-solid fa-database"></i>
+                                <span>Database</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-solid fa-network-wired"></i>
+                                <span>Networking</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-python"></i>
+                                <span>Python</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-git-alt"></i>
+                                <span>Git</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-github"></i>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-jira"></i>
+                                <span>Jira</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-brands fa-trello"></i>
+                                <span>Trello</span>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fa-solid fa-bug-slash"></i>
+                                <span>QA / Testing</span>
                             </div>
                         </div>
                     </div>
