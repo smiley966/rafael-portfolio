@@ -125,13 +125,12 @@ document.addEventListener("DOMContentLoaded", function() {
         });
       }
     } else if (pageType === 'about') {
-      const numParticles = Math.floor((width * height) / 8000);
+      const numParticles = Math.floor((width * height) / 9000);
       for (let i = 0; i < numParticles; i++) {
         particles.push({
           x: Math.random() * width, y: Math.random() * height,
-          radius: Math.random() * 2 + 1,
-          vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8,
-          alpha: Math.random() * 0.8 + 0.2
+          radius: Math.random() * 1.5 + 0.5,
+          vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6
         });
       }
     } else if (pageType === 'projects') {
@@ -187,26 +186,64 @@ document.addEventListener("DOMContentLoaded", function() {
       ctx.shadowBlur = 0;
     } 
     else if (pageType === 'about') {
-      // About: Neural Network Constellation
+      // About: Advanced Plexus Geometry & Mouse Repulsion
       for (let i = 0; i < particles.length; i++) {
+        let p1 = particles[i];
+        
+        // Mouse Repulsion Physics
+        let dx = mouse.x - p1.x;
+        let dy = mouse.y - p1.y;
+        let mouseDist = Math.hypot(dx, dy);
+        if (mouseDist < 200) {
+          let force = (200 - mouseDist) / 200;
+          p1.x -= dx * force * 0.03;
+          p1.y -= dy * force * 0.03;
+        }
+
         for (let j = i + 1; j < particles.length; j++) {
-          let p1 = particles[i], p2 = particles[j];
-          let dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-          if (dist < 120) {
+          let p2 = particles[j];
+          let dist1 = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+          
+          if (dist1 < 130) {
+            // Draw connecting line
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(244, 241, 235, ${(1 - dist / 120) * 0.3})`;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(244, 241, 235, ${(1 - dist1 / 130) * 0.4})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            // Draw filled triangles for a 3D faceted look
+            for (let k = j + 1; k < particles.length; k++) {
+              let p3 = particles[k];
+              let dist2 = Math.hypot(p2.x - p3.x, p2.y - p3.y);
+              let dist3 = Math.hypot(p1.x - p3.x, p1.y - p3.y);
+              
+              if (dist2 < 130 && dist3 < 130) {
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.lineTo(p3.x, p3.y);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(244, 241, 235, 0.03)`;
+                ctx.fill();
+              }
+            }
           }
         }
       }
+      
       particles.forEach(p => {
         p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+        
+        // Fluid boundary wrapping
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
+        
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(244, 241, 235, ${p.alpha})`;
+        ctx.fillStyle = `rgba(244, 241, 235, 0.7)`;
         ctx.fill();
       });
     } else if (pageType === 'projects') {
