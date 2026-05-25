@@ -514,14 +514,15 @@ ul li a:hover {
 .tool-card:hover .fa-html5 { color: #E34F26; filter: drop-shadow(0 8px 12px rgba(227, 79, 38, 0.4)); }
 .tool-card:hover .fa-css3-alt { color: #1572B6; filter: drop-shadow(0 8px 12px rgba(21, 114, 182, 0.4)); }
 .tool-card:hover .fa-js { color: #F7DF1E; filter: drop-shadow(0 8px 12px rgba(247, 223, 30, 0.4)); }
+.tool-card:hover .fa-react { color: #61DAFB; filter: drop-shadow(0 8px 12px rgba(97, 218, 251, 0.4)); }
+.tool-card:hover .fa-caret-up { color: var(--text-primary); filter: drop-shadow(0 8px 12px rgba(255, 255, 255, 0.4)); }
+.tool-card:hover .sup-icon { color: #3ECF8E; filter: drop-shadow(0 8px 12px rgba(62, 207, 142, 0.4)); }
 .tool-card:hover .fa-figma { color: #F24E1E; filter: drop-shadow(0 8px 12px rgba(242, 78, 30, 0.4)); }
-.tool-card:hover .fa-database { color: #336791; filter: drop-shadow(0 8px 12px rgba(51, 103, 145, 0.4)); }
 .tool-card:hover .fa-network-wired { color: #00A65A; filter: drop-shadow(0 8px 12px rgba(0, 166, 90, 0.4)); }
 .tool-card:hover .fa-python { color: #3776AB; filter: drop-shadow(0 8px 12px rgba(55, 118, 171, 0.4)); }
 .tool-card:hover .fa-git-alt { color: #F05032; filter: drop-shadow(0 8px 12px rgba(240, 80, 50, 0.4)); }
 .tool-card:hover .fa-github { color: #FFFFFF; filter: drop-shadow(0 8px 12px rgba(255, 255, 255, 0.4)); }
 .tool-card:hover .fa-jira { color: #0052CC; filter: drop-shadow(0 8px 12px rgba(0, 82, 204, 0.4)); }
-.tool-card:hover .fa-trello { color: #0079BF; filter: drop-shadow(0 8px 12px rgba(0, 121, 191, 0.4)); }
 .tool-card:hover .fa-bug-slash { color: #E83E8C; filter: drop-shadow(0 8px 12px rgba(232, 62, 140, 0.4)); }
 
 .tool-card span {
@@ -535,6 +536,102 @@ ul li a:hover {
 
 .tool-card:hover span {
     color: var(--text-primary); /* Brightens the text label on hover */
+}
+
+/* --- GLOBAL UTILITIES --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px; /* Add some padding for smaller screens */
+}
+
+/* --- ABOUT PAGE SPECIFIC STYLES --- */
+.about-hero {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-hero-text {
+    flex: 1.2;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-hero-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-headline {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+}
+
+.about-paragraph {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-hero-text .btn {
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.about-image-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.about-image-wrapper .about-img {
+    width: 100%;
+    display: block;
+    filter: grayscale(0%);
+}
+
+.section-divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 80px 0;
+}
+
+.about-skills-wrapper,
+.about-tools-wrapper {
+    margin-bottom: 80px;
+}
+
+.centered-category-title {
+    text-align: center;
+    border-left: none;
+    margin-bottom: 50px;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.centered-category-title i {
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 25px;
 }
 
 /* --- PROJECTS SECTION --- */
@@ -1042,5 +1139,24 @@ footer p {
     .hero-new-subheadline {
         font-size: 12px;
         letter-spacing: 4px;
+    }
+
+    /* About Page Responsive Adjustments */
+    .about-hero {
+        flex-direction: column-reverse; /* Puts image on top */
+        gap: 40px;
+        text-align: center;
+    }
+
+    .about-hero-text {
+        align-items: center; /* Centers the button */
+    }
+
+    .about-headline {
+        font-size: 36px; /* Responsive font size */
+    }
+
+    .centered-category-title {
+        font-size: 28px;
     }
 }
