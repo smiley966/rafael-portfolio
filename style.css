@@ -975,6 +975,67 @@ ul li a:hover {
     transform: translateY(0);
 }
 
+/* --- CERTIFICATIONS MARQUEE --- */
+.certifications-wrapper {
+    margin: 80px 0;
+}
+
+.cert-marquee {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 30px 0;
+    mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+}
+
+.cert-marquee-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 40px;
+    width: max-content;
+    animation: scrollMarquee 25s linear infinite;
+}
+
+.cert-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+.cert-item {
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    height: 280px; /* Professional height for certificates */
+}
+
+.cert-item img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    filter: grayscale(0%) !important;
+    transition: filter var(--transition-fast);
+}
+
+.cert-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent);
+}
+
+@keyframes scrollMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 20px)); } /* Adjusting for gap */
+}
+
 /* --- MULTIMEDIA MASONRY GRID --- */
 .multimedia-grid {
     column-count: 3;
@@ -1159,6 +1220,20 @@ ul li a:hover {
     gap: 30px;
 }
 
+.form-error {
+    color: #E83E8C;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: -15px;
+    display: none;
+    text-transform: uppercase;
+}
+
+.form-error.visible {
+    display: block;
+}
+
 .input-row {
     display: flex;
     gap: 20px;
@@ -1213,6 +1288,70 @@ ul li a:hover {
     background: var(--accent-hover);
     transform: translateX(10px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- SUCCESS POPUP --- */
+.success-popup {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+.success-popup.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-content {
+    background: var(--bg-primary);
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    transform: translateY(30px) scale(0.95);
+    transition: transform var(--transition-fast);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border: 1px solid var(--border-light);
+}
+
+.success-popup.active .popup-content {
+    transform: translateY(0) scale(1);
+}
+
+.popup-content i {
+    font-size: 70px;
+    color: #3ECF8E; /* Success Green */
+    margin-bottom: 20px;
+}
+
+.popup-content h3 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.popup-content p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.popup-content .btn {
+    width: 100%;
+    justify-content: center;
 }
 
 /* --- DARK THEME PAGES (ABOUT & PROJECTS) --- */

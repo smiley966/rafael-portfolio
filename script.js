@@ -44,7 +44,7 @@ const closeBtn = document.querySelector('.close-btn');
 
 if (lightbox && lightboxImg && closeBtn) {
   // Open image in lightbox when clicked
-  document.querySelectorAll('.portfolio-item, .multimedia-item').forEach(item => {
+  document.querySelectorAll('.portfolio-item, .multimedia-item, .cert-item').forEach(item => {
     item.addEventListener('click', function(e) {
       e.preventDefault();
       const img = this.querySelector('img');
@@ -356,5 +356,99 @@ document.addEventListener('DOMContentLoaded', () => {
       currentIndex = (currentIndex + 1) % images.length;
       profileImg.src = images[currentIndex];
     }, 2000);
+  }
+});
+
+// FRONTEND EMAIL VALIDATION
+document.addEventListener('DOMContentLoaded', () => {
+  const contactForm = document.getElementById('contact-form');
+  const emailInput = document.getElementById('email-input');
+  const emailError = document.getElementById('email-error');
+
+  if (contactForm && emailInput && emailError) {
+    // List of common typos to catch before submission
+    const commonTypos = ['gamil.com', 'yaho.com', 'outlok.com', 'gmial.com', 'yahooo.com', 'ymail.com', 'hotmial.com', 'gmail.co', 'gmal.com'];
+    
+    // Strict Regex for standard email formatting
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault(); // Stop default form submission
+      
+      const emailValue = emailInput.value.trim();
+      let isValid = true;
+      let errorMessage = "";
+
+      if (!emailRegex.test(emailValue)) {
+        isValid = false;
+        errorMessage = "Please enter a valid email format.";
+      } else {
+        const domain = emailValue.split('@')[1].toLowerCase();
+        if (commonTypos.includes(domain)) {
+          isValid = false;
+          errorMessage = `Did you mean to type a different domain? "${domain}" looks like a typo.`;
+        }
+      }
+
+      if (!isValid) {
+        emailError.textContent = errorMessage;
+        emailError.classList.add('visible');
+        emailInput.style.borderBottomColor = '#E83E8C'; // Highlight input with error color
+        return; // Stop execution here
+      }
+
+      // If valid, submit via AJAX (fetch) to Supabase
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = 'TRANSMITTING... <i class="bx bx-loader-alt bx-spin"></i>';
+      submitBtn.disabled = true;
+
+      // Extract form data
+      const formData = new FormData(contactForm);
+      
+      // === FORMSUBMIT.CO CONFIGURATION ===
+      const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/sanozarafael966@gmail.com'; 
+
+      fetch(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json'
+        },
+        body: formData
+      })
+      .then(response => {
+        if (response.ok) {
+            document.getElementById('success-popup').classList.add('active');
+            contactForm.reset();
+        } else {
+            alert('Something went wrong with the server. Please try again.');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Network error. Please check your connection.');
+      })
+      .finally(() => {
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      });
+    });
+
+    // Clear the error message automatically when the user starts typing again
+    emailInput.addEventListener('input', () => {
+      if (emailError.classList.contains('visible')) {
+        emailError.textContent = "";
+        emailError.classList.remove('visible');
+        emailInput.style.borderBottomColor = ''; // Reset border
+      }
+    });
+
+    // Close Popup Logic
+    const closePopupBtn = document.getElementById('close-popup');
+    if (closePopupBtn) {
+        closePopupBtn.addEventListener('click', () => {
+            document.getElementById('success-popup').classList.remove('active');
+        });
+    }
   }
 });

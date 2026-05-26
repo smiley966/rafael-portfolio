@@ -38,11 +38,12 @@
                         <p>Let's build something extraordinary together. Book a call or drop a message below.</p>
                     </div>
                     <div class="contact-right">
-                        <form action="https://formsubmit.co/sanozarafael966@gmail.com" method="POST" class="sleek-form">
+                        <form action="https://formsubmit.co/sanozarafael966@gmail.com" method="POST" class="sleek-form" id="contact-form">
                             <div class="input-row">
                                 <input type="text" name="name" placeholder="YOUR NAME" required>
-                                <input type="email" name="email" placeholder="EMAIL ADDRESS" required>
+                                <input type="email" id="email-input" name="email" placeholder="EMAIL ADDRESS" required>
                             </div>
+                            <span id="email-error" class="form-error"></span>
                             <input type="text" name="subject" placeholder="SUBJECT">
                             <textarea name="message" placeholder="TELL ME ABOUT YOUR PROJECT" rows="4" required></textarea>
                             <input type="hidden" name="_captcha" value="false">
@@ -51,6 +52,16 @@
                     </div>
                 </div>
             </section>
+
+            <!-- SUCCESS POPUP MESSAGE -->
+            <div id="success-popup" class="success-popup">
+                <div class="popup-content">
+                    <i class='bx bx-check-circle'></i>
+                    <h3>Message Transmitted! 🚀</h3>
+                    <p>Thank you for reaching out. Your message has safely landed in my inbox, and I'll get back to you shortly!</p>
+                    <button id="close-popup" class="btn">AWESOME</button>
+                </div>
+            </div>
 
             <footer> 
                 <div class="icons">
