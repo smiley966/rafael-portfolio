@@ -44,7 +44,7 @@ const closeBtn = document.querySelector('.close-btn');
 
 if (lightbox && lightboxImg && closeBtn) {
   // Open image in lightbox when clicked
-  document.querySelectorAll('.portfolio-item').forEach(item => {
+  document.querySelectorAll('.portfolio-item, .multimedia-item').forEach(item => {
     item.addEventListener('click', function(e) {
       e.preventDefault();
       const img = this.querySelector('img');
@@ -134,13 +134,17 @@ document.addEventListener("DOMContentLoaded", function() {
         });
       }
     } else if (pageType === 'projects') {
-      for (let i = 0; i < 80; i++) {
+      // Projects: Minimal Cyber Data (Squares & Crosses instead of bubbles)
+      for (let i = 0; i < 60; i++) {
         particles.push({
           x: Math.random() * width, y: Math.random() * height,
-          size: Math.random() * 15 + 5,
-          vx: (Math.random() - 0.5) * 1, vy: (Math.random() - 0.5) * 1,
+          radius: Math.random() * 2 + 1.5,
+          vx: (Math.random() - 0.5) * 0.2, 
+          vy: (Math.random() - 0.5) * 0.2,
+          baseAlpha: Math.random() * 0.4 + 0.1,
           angle: Math.random() * Math.PI * 2,
-          vAngle: (Math.random() - 0.5) * 0.02
+          pulseSpeed: Math.random() * 0.02 + 0.01,
+          type: Math.random() > 0.5 ? 'square' : 'cross'
         });
       }
     } else if (pageType === 'contact') {
@@ -186,7 +190,7 @@ document.addEventListener("DOMContentLoaded", function() {
       ctx.shadowBlur = 0;
     } 
     else if (pageType === 'about') {
-      // About: Advanced Plexus Geometry & Mouse Repulsion
+      // About: Futuristic Cyber Node Network (No Triangles)
       for (let i = 0; i < particles.length; i++) {
         let p1 = particles[i];
         
@@ -205,28 +209,21 @@ document.addEventListener("DOMContentLoaded", function() {
           let dist1 = Math.hypot(p1.x - p2.x, p1.y - p2.y);
           
           if (dist1 < 130) {
-            // Draw connecting line
+            // Draw connecting glowing cyber line
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(244, 241, 235, ${(1 - dist1 / 130) * 0.4})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(97, 218, 251, ${(1 - dist1 / 130) * 0.6})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
 
-            // Draw filled triangles for a 3D faceted look
-            for (let k = j + 1; k < particles.length; k++) {
-              let p3 = particles[k];
-              let dist2 = Math.hypot(p2.x - p3.x, p2.y - p3.y);
-              let dist3 = Math.hypot(p1.x - p3.x, p1.y - p3.y);
-              
-              if (dist2 < 130 && dist3 < 130) {
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.lineTo(p3.x, p3.y);
-                ctx.closePath();
-                ctx.fillStyle = `rgba(244, 241, 235, 0.03)`;
-                ctx.fill();
-              }
+            // Random flowing data packets along lines
+            if (Math.random() > 0.99) {
+               ctx.beginPath();
+               let midX = (p1.x + p2.x) / 2 + (Math.random() * 10 - 5);
+               let midY = (p1.y + p2.y) / 2 + (Math.random() * 10 - 5);
+               ctx.arc(midX, midY, 1.5, 0, Math.PI * 2);
+               ctx.fillStyle = '#61DAFB';
+               ctx.fill();
             }
           }
         }
@@ -241,29 +238,53 @@ document.addEventListener("DOMContentLoaded", function() {
         if (p.y < -10) p.y = height + 10;
         if (p.y > height + 10) p.y = -10;
         
+        // Draw cyber node with glow
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(244, 241, 235, 0.7)`;
+        ctx.fillStyle = `rgba(244, 241, 235, 0.9)`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#61DAFB';
         ctx.fill();
+        ctx.shadowBlur = 0;
       });
     } else if (pageType === 'projects') {
-      // Projects: Floating Triangles
+      // Projects: Minimal Floating Cyber Data
       particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy; p.angle += p.vAngle;
-        if (p.x < -p.size) p.x = width + p.size; if (p.x > width + p.size) p.x = -p.size;
-        if (p.y < -p.size) p.y = height + p.size; if (p.y > height + p.size) p.y = -p.size;
+        p.x += p.vx; 
+        p.y += p.vy; 
+        p.angle += p.pulseSpeed;
+        
+        // Fluid boundary wrapping
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
+        
+        let alpha = p.baseAlpha + Math.sin(p.angle) * 0.2;
         
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size); ctx.lineTo(p.size, p.size); ctx.lineTo(-p.size, p.size);
-        ctx.closePath();
-        ctx.strokeStyle = 'rgba(244, 241, 235, 0.5)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        ctx.shadowBlur = p.radius * 3;
+        ctx.shadowColor = 'rgba(97, 218, 251, 0.6)';
+        
+        if (p.type === 'square') {
+          ctx.rotate(p.angle * 2); // Slow rotation for squares
+          ctx.fillStyle = `rgba(97, 218, 251, ${Math.max(0.05, alpha)})`;
+          ctx.fillRect(-p.radius, -p.radius, p.radius * 2, p.radius * 2);
+        } else {
+          // Draw sci-fi HUD crosshairs (+)
+          ctx.strokeStyle = `rgba(97, 218, 251, ${Math.max(0.05, alpha)})`;
+          ctx.lineWidth = 1;
+          let size = p.radius * 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-size, 0); ctx.lineTo(size, 0);
+          ctx.moveTo(0, -size); ctx.lineTo(0, size);
+          ctx.stroke();
+        }
+        
         ctx.restore();
       });
+      ctx.shadowBlur = 0;
     } 
     else if (pageType === 'contact') {
       // Contact: Floating Ambient Orbs

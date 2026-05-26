@@ -579,8 +579,8 @@ ul li a:hover {
     position: absolute;
     inset: 0;
     background: 
-        linear-gradient(rgba(244, 241, 235, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 241, 235, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(97, 218, 251, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(97, 218, 251, 0.06) 1px, transparent 1px);
     background-size: 50px 50px;
     mask-image: radial-gradient(circle at center, black 20%, transparent 80%);
     -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 80%);
@@ -849,6 +849,32 @@ ul li a:hover {
 }
 
 /* --- PROJECTS SECTION --- */
+#projects {
+    position: relative;
+}
+
+#projects::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 100vh;
+    background: 
+        linear-gradient(rgba(97, 218, 251, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(97, 218, 251, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(600px) rotateX(60deg) scale(2);
+    transform-origin: top center;
+    mask-image: linear-gradient(to bottom, black 10%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 10%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#projects .section-header,
+#projects .work-category {
+    position: relative;
+    z-index: 2;
+}
+
 .work-category {
     margin-bottom: 80px;
 }
@@ -948,6 +974,56 @@ ul li a:hover {
 .portfolio-item:hover .overlay span {
     transform: translateY(0);
 }
+
+/* --- MULTIMEDIA MASONRY GRID --- */
+.multimedia-grid {
+    column-count: 3;
+    column-gap: 30px;
+    padding-bottom: 20px;
+    perspective: 1200px; /* Enables 3D space */
+}
+
+.multimedia-item {
+    break-inside: avoid;
+    margin-bottom: 30px;
+    position: relative;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform-style: preserve-3d; /* Allows child elements to float in 3D */
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.6s ease;
+    background: var(--card-bg);
+}
+
+.multimedia-item img {
+    width: 100%;
+    display: block; 
+    border-radius: 12px;
+    filter: grayscale(0%) !important;
+    transition: filter var(--transition-slow);
+}
+
+.multimedia-item .overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: rgba(20, 23, 31, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateZ(0); /* Base Z position */
+    transition: opacity var(--transition-fast), transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.multimedia-item:hover { transform: translateY(-15px) rotateX(6deg) rotateY(-6deg) translateZ(30px); box-shadow: -15px 25px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255,255,255,0.1); z-index: 10; }
+.multimedia-item:hover img { filter: grayscale(0%) brightness(0.5) !important; }
+.multimedia-item:hover .overlay { opacity: 1; transform: translateZ(50px); /* Text floats out in 3D space */ }
+
+.multimedia-item .overlay span {
+    color: var(--text-light); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transform: scale(0.9); transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; text-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+.multimedia-item:hover .overlay span { transform: scale(1.1); }
 
 .video-grid {
     display: grid;
@@ -1473,5 +1549,15 @@ footer p {
     }
     .game-buttons {
         justify-content: center;
+    }
+
+    .multimedia-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .multimedia-grid {
+        column-count: 1;
     }
 }
