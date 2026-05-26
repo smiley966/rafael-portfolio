@@ -112,16 +112,21 @@ document.addEventListener("DOMContentLoaded", function() {
     particles = [];
     
     if (pageType === 'home') {
-      const numParticles = Math.floor((width * height) / 6000);
-      for (let i = 0; i < numParticles; i++) {
+      // Minimalist Floating Geometric Shapes
+      const numShapes = 30;
+      const shapes = ['circle', 'square', 'triangle'];
+      for (let i = 0; i < numShapes; i++) {
         particles.push({
-          x: Math.random() * width, y: Math.random() * height,
-          radius: Math.random() * 3 + 1,
-          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 1) * 0.5 - 0.2,
-          baseAlpha: Math.random() * 0.5 + 0.2,
-          color: Math.random() > 0.5 ? '20, 23, 31' : '74, 78, 92',
-          pulseSpeed: Math.random() * 0.05 + 0.01,
-          angle: Math.random() * Math.PI * 2
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 20 + 10,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 1) * 0.5 - 0.2, // Drift upwards slowly
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.02,
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          color: Math.random() > 0.85 ? '142, 13, 60' : '20, 23, 31', // Occasional red accent
+          alpha: Math.random() * 0.08 + 0.03
         });
       }
     } else if (pageType === 'about') {
@@ -165,29 +170,47 @@ document.addEventListener("DOMContentLoaded", function() {
     time += 0.02;
 
     if (pageType === 'home') {
-      // Home: Floating Interactive Embers
+      // Home: Minimalist Floating Geometric Shapes
       particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy; p.angle += p.pulseSpeed;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
         
-        let dx = mouse.x - p.x, dy = mouse.y - p.y;
-        let dist = Math.hypot(dx, dy);
-        if (dist < 120) {
-          let force = (120 - dist) / 120;
-          p.x -= (dx / dist) * force * 2; p.y -= (dy / dist) * force * 2;
+        // Smooth wrapping around the screen edges
+        if (p.x < -50) p.x = width + 50;
+        if (p.x > width + 50) p.x = -50;
+        if (p.y < -50) p.y = height + 50;
+        if (p.y > height + 50) p.y = -50;
+        
+        // Subtle parallax from mouse position
+        let offsetX = 0;
+        let offsetY = 0;
+        if (mouse.x !== -1000) {
+            offsetX = (mouse.x - width / 2) * 0.02 * (p.size / 20);
+            offsetY = (mouse.y - height / 2) * 0.02 * (p.size / 20);
         }
         
-        if (p.x < 0) p.x = width; if (p.x > width) p.x = 0;
-        if (p.y < -10) p.y = height + 10; if (p.y > height + 10) p.y = -10;
-
-        const alpha = p.baseAlpha + Math.sin(p.angle) * 0.3;
+        ctx.save();
+        ctx.translate(p.x + offsetX, p.y + offsetY);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = `rgba(${p.color}, ${p.alpha})`;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color}, ${Math.max(0.1, alpha)})`;
-        ctx.shadowBlur = p.radius * 2;
-        ctx.shadowColor = `rgba(${p.color}, ${Math.max(0.1, alpha)})`;
-        ctx.fill();
+        
+        if (p.shape === 'circle') {
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        } else if (p.shape === 'square') {
+          ctx.rect(-p.size, -p.size, p.size * 2, p.size * 2);
+        } else if (p.shape === 'triangle') {
+          ctx.moveTo(0, -p.size);
+          ctx.lineTo(p.size * 0.866, p.size * 0.5);
+          ctx.lineTo(-p.size * 0.866, p.size * 0.5);
+          ctx.closePath();
+        }
+        
+        ctx.stroke();
+        ctx.restore();
       });
-      ctx.shadowBlur = 0;
     } 
     else if (pageType === 'about') {
       // About: Futuristic Cyber Node Network (No Triangles)
