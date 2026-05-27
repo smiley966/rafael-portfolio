@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Create an intersection observer for animated elements
   const observer = new IntersectionObserver(handleAnimation, {
-    threshold: 0.5, // Trigger when 50% of the element is in view
+    threshold: 0.1, // Trigger when 10% of the element is in view
   });
 
   // Observe each element for text and other animations

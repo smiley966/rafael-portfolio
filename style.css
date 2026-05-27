@@ -1599,6 +1599,8 @@ footer p {
         color: var(--text-primary);
         font-size: 30px;
         cursor: pointer;
+        order: -1;
+        margin-right: auto;
     }
 
     header nav.buttons ul {
