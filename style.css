@@ -637,6 +637,13 @@ ul li a:hover {
     margin-top: 10px;
 }
 
+.about-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
 .about-image-wrapper {
     border-radius: 20px;
     overflow: hidden;
@@ -1664,6 +1671,10 @@ footer p {
 
     .about-hero-text {
         align-items: center; /* Centers the button */
+    }
+
+    .about-buttons {
+        justify-content: center;
     }
 
     .about-hero-image {
