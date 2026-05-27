@@ -1659,10 +1659,21 @@ footer p {
         flex-direction: column-reverse; /* Puts image on top */
         gap: 40px;
         text-align: center;
+        transform: translateX(-30px); /* Shifts all elements slightly to the left */
     }
 
     .about-hero-text {
         align-items: center; /* Centers the button */
+    }
+
+    .about-hero-image {
+        width: 100%;
+        max-width: 400px; /* Constrains the image cluster */
+        margin: 0 auto;
+    }
+
+    .about-images-composition .tertiary-img {
+        right: 15px; /* Pulls the image further inward from the right edge */
     }
 
     .about-headline {
@@ -1679,11 +1690,11 @@ footer p {
     }
 
     .floating-bubble.bubble-one {
-        left: -10px;
+        left: 10px;
     }
 
     .floating-bubble.bubble-two {
-        right: -10px;
+        right: 20px; /* Pulls the bubble further inward from the right edge */
     }
 
     .skills-tech-container {
