@@ -1139,6 +1139,21 @@ ul li a:hover {
 .game-showcase-row.reverse {
     flex-direction: row-reverse;
 }
+.project-card {
+    background: transparent;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-light);
+    padding: 40px;
+    border-radius: 16px;
+    transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.project-card:hover {
+    transform: translateY(-8px);
+    background: var(--card-bg);
+    border-color: var(--accent);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
 .game-text {
     flex: 1;
     display: flex;
@@ -1718,6 +1733,9 @@ footer p {
     .game-showcase-row.reverse {
         flex-direction: column;
         text-align: center;
+    }
+    .project-card {
+        padding: 20px;
     }
     .game-buttons {
         justify-content: center;
