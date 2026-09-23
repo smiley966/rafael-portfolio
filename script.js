@@ -44,7 +44,7 @@ const closeBtn = document.querySelector('.close-btn');
 
 if (lightbox && lightboxImg && closeBtn) {
   // Open image in lightbox when clicked
-  document.querySelectorAll('.portfolio-item, .multimedia-item, .cert-item').forEach(item => {
+  document.querySelectorAll('.portfolio-item, .multimedia-item, .cert-item, .ojt-item').forEach(item => {
     item.addEventListener('click', function(e) {
       e.preventDefault();
       const img = this.querySelector('img');
@@ -94,6 +94,7 @@ document.addEventListener("DOMContentLoaded", function() {
   if (document.getElementById('about')) pageType = 'about';
   else if (document.getElementById('projects')) pageType = 'projects';
   else if (document.getElementById('contact')) pageType = 'contact';
+  else if (document.getElementById('ojt')) pageType = 'ojt';
 
   // Track mouse for interactive effects
   window.addEventListener('mousemove', (e) => {
@@ -159,6 +160,22 @@ document.addEventListener("DOMContentLoaded", function() {
           r: Math.random() * 150 + 50,
           vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
           color: Math.random() > 0.5 ? '20, 23, 31' : '74, 78, 92' 
+        });
+      }
+    } else if (pageType === 'ojt') {
+      // OJT: Tech Radar & Hexagonal Telemetry Nodes
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2 + 1.5,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: Math.random() * 0.02 + 0.015,
+          size: Math.random() * 14 + 6,
+          ringRadius: Math.random() * 25 + 15,
+          color: Math.random() > 0.4 ? '97, 218, 251' : '244, 241, 235'
         });
       }
     }
@@ -325,6 +342,66 @@ document.addEventListener("DOMContentLoaded", function() {
         ctx.strokeStyle = `rgba(${p.color}, 0.1)`;
         ctx.lineWidth = 1;
         ctx.stroke();
+      });
+    } else if (pageType === 'ojt') {
+      // OJT: Connected telemetry grid and pulse rings
+      for (let i = 0; i < particles.length; i++) {
+        let p1 = particles[i];
+
+        // Subtle mouse interaction
+        let dx = mouse.x - p1.x;
+        let dy = mouse.y - p1.y;
+        let mouseDist = Math.hypot(dx, dy);
+        if (mouseDist < 180) {
+          let force = (180 - mouseDist) / 180;
+          p1.x -= dx * force * 0.02;
+          p1.y -= dy * force * 0.02;
+        }
+
+        for (let j = i + 1; j < particles.length; j++) {
+          let p2 = particles[j];
+          let dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(97, 218, 251, ${(1 - dist / 140) * 0.35})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += p.pulseSpeed;
+
+        if (p.x < -20) p.x = width + 20;
+        if (p.x > width + 20) p.x = -20;
+        if (p.y < -20) p.y = height + 20;
+        if (p.y > height + 20) p.y = -20;
+
+        let alpha = 0.3 + Math.sin(p.pulse) * 0.25;
+
+        // Draw core node
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${Math.max(0.1, alpha)})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(97, 218, 251, 0.5)';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Occasional concentric radar pulse ring
+        if (p.size > 14) {
+          let ringScale = (Math.sin(p.pulse) + 1) * 0.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.ringRadius * ringScale, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(97, 218, 251, ${(1 - ringScale) * 0.2})`;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
       });
     }
   }
