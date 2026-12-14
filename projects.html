@@ -5,17 +5,16 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>RAFAEL SAÑOZA | Projects</title>
-        
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
-        
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="style.css">
-        <link rel="icon" href="images/logo.png" type="image/png" sizes="16x16"> 
+        <link rel="icon" href="images/logo.png" type="image/png" sizes="16x16">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     </head>
-    <body class="dark-theme">
+    <body>
         <div class="main">
             <header>
                 <img src="images/logo.png" class="logo" alt="Logo">
@@ -25,175 +24,203 @@
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About</a></li>
-                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="projects.html" aria-current="page">Projects</a></li>
                         <li><a href="ojt.html">OJT</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
             </header>
 
-            <section id="projects" class="section-padding" style="padding-top: 20px;">
-                <div class="section-header text-center">
-                    <h2 class="section-title animate" data-animate-delay="0.1s">ACADEMIC PROJECTS</h2>
-                </div>
-            <div class="work-category">
-                <h3 class="category-title animate" data-animate-delay="0.2s">Systems Projects</h3>
-                <div class="game-showcase"> 
-                    <div class="project-card animate" data-animate-delay="0.3s">
-                        <div class="game-showcase-row reverse">
-                            <div class="game-text">
-                                <h4 class="game-title">Traineetrack System</h4>
-                                <p class="game-desc">This is our ongoing capstone project, which has successfully passed its Capstone 1 defense. I serve as the Project Manager and also serves as QA tester for this system.</p>
-                            </div>
-                            <div class="game-video">
-                                <img src="images/traineetrack.png" alt="Traineetrack System" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top center; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); filter: grayscale(0%) !important;">
-                            </div>
-                        </div>
-                        <hr style="border: none; border-top: 1px solid var(--border-light); margin: 30px 0 25px;">
-                        <div class="game-buttons" style="justify-content: center;">
-                            <a href="https://trainee-track-latest.vercel.app/login" class="btn" style="text-decoration: none;">VIEW HERE</a>
-                        </div>
+            <main id="projects" class="reference-projects">
+                <section class="reference-intro animate" data-animate-delay="0.1s" aria-labelledby="projects-title">
+                    <h1 id="projects-title">Hi, I’m Rafael.<br>I design useful systems <span>✦</span><br>test interactive experiences <span>✺</span><br>and communicate ideas clearly.</h1>
+                    <p>I’m an IT student and aspiring QA tester. Explore four collections covering systems, interactive work, multimedia, and networking.</p>
+                </section>
+
+                <section id="project-collections" class="collection-landing animate" data-animate-delay="0.15s" aria-labelledby="collections-title">
+                    <div class="collection-landing__heading">
+                        <p>SELECT A COLLECTION</p>
+                        <h2 id="collections-title">Four ways I<br>approach digital work.</h2>
                     </div>
+                    <div class="collection-card-grid">
+                        <article class="collection-card">
+                            <div class="collection-card__content">
+                                <div class="reference-tags"><span>System Design</span><span>QA</span></div>
+                                <h3>Systems</h3>
+                                <p>Practical web platforms designed around people, processes, and real tasks.</p>
+                                <button class="collection-card__action" type="button" data-project-category="systems">Explore systems <i class='bx bx-right-arrow-alt'></i></button>
+                            </div>
+                            <figure class="collection-card__media collection-card__media--system"><img src="images/traineetrack.png" alt="TraineeTrack System interface"></figure>
+                        </article>
 
-                    <div class="project-card animate" data-animate-delay="0.4s">
-                        <div class="game-showcase-row">
-                            <div class="game-text">
-                                <h4 class="game-title">Arta Survey Management System</h4>
-                                <p class="game-desc">I served as the Project Manager for this system, which was our final project in CC106 - Application Development and Emerging Technology. It is designed to efficiently collect, manage, and analyze citizen survey data to improve public service delivery.</p>
+                        <article class="collection-card">
+                            <div class="collection-card__content">
+                                <div class="reference-tags"><span>Game Dev</span><span>HCI</span></div>
+                                <h3>Game Dev &amp; HCI</h3>
+                                <p>Interactive spaces shaped by game testing, Java development, and interface prototyping.</p>
+                                <button class="collection-card__action" type="button" data-project-category="interactive">Explore interactive work <i class='bx bx-right-arrow-alt'></i></button>
                             </div>
-                            <div class="game-video">
-                                <img src="images/valcitizen.png" alt="Arta Survey Management System" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top center; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); filter: grayscale(0%) !important;">
+                            <figure class="collection-card__media collection-card__media--video"><video autoplay loop muted playsinline src="videos/G1.mp4"></video></figure>
+                        </article>
+
+                        <article class="collection-card">
+                            <div class="collection-card__content">
+                                <div class="reference-tags"><span>Visual Design</span><span>Creative Study</span></div>
+                                <h3>Multimedia</h3>
+                                <p>Graphic experiments that explore composition, image treatment, and communication.</p>
+                                <button class="collection-card__action" type="button" data-project-category="multimedia">Explore multimedia <i class='bx bx-right-arrow-alt'></i></button>
                             </div>
-                        </div>
-                        <hr style="border: none; border-top: 1px solid var(--border-light); margin: 30px 0 25px;">
-                        <div class="game-buttons" style="justify-content: center;">
-                            <a href="http://valcitizen.online/?i=1" class="btn" style="text-decoration: none;">VIEW HERE</a>
-                            <a href="https://github.com/smiley966/Brothers-ARTA.git" class="btn btn-outline" style="text-decoration: none;">VIEW GITHUB REPO</a>
-                        </div>
+                            <figure class="collection-card__media collection-card__media--portrait"><img src="images/W2.png" alt="Conceptual art project"></figure>
+                        </article>
+
+                        <article class="collection-card">
+                            <div class="collection-card__content">
+                                <div class="reference-tags"><span>Networking</span><span>Technical Studies</span></div>
+                                <h3>Networking</h3>
+                                <p>Hands-on simulations that make core network concepts visible and easier to examine.</p>
+                                <button class="collection-card__action" type="button" data-project-category="networking">Explore networking <i class='bx bx-right-arrow-alt'></i></button>
+                            </div>
+                            <figure class="collection-card__media collection-card__media--networking"><img src="images/N1.jpg" alt="Subnetwork clusters simulation"></figure>
+                        </article>
                     </div>
+                </section>
 
-                    <div class="project-card animate" data-animate-delay="0.5s">
-                        <div class="game-showcase-row reverse">
-                            <div class="game-text">
-                                <h4 class="game-title">Daroobalgie Water Refilling Station Website</h4>
-                                <p class="game-desc">I served as the developer for this project, which was our final project in WS101 - Web System and Technology. It is primarily an informational website, but it also features a functional backend for ordering and management.</p>
-                            </div>
-                            <div class="game-video">
-                                <img src="images/daroobalgie.png" alt="Daroobalgie Water Refilling Station Website" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top center; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); filter: grayscale(0%) !important;">
-                            </div>
-                        </div>
-                        <hr style="border: none; border-top: 1px solid var(--border-light); margin: 30px 0 25px;">
-                        <div class="game-buttons" style="justify-content: center;">
-                            <a href="https://daroobalgie.vercel.app/index.html" class="btn" style="text-decoration: none;">VIEW HERE</a>
-                            <a href="https://github.com/smiley966/daroobalgie.git" class="btn btn-outline" style="text-decoration: none;">VIEW GITHUB REPO</a>
-                        </div>
-                    </div>
+                <section id="collection-detail" class="collection-detail" hidden aria-live="polite">
+                    <header class="collection-detail__heading">
+                        <button class="collection-back" type="button"><i class='bx bx-left-arrow-alt'></i> All collections</button>
+                        <p data-collection-label></p>
+                        <h2 data-collection-title></h2>
+                        <span data-collection-description></span>
+                    </header>
 
-                    <div class="project-card animate" data-animate-delay="0.6s">
-                        <div class="game-showcase-row">
-                            <div class="game-text">
-                                <h4 class="game-title">HealthyLife Tracker System</h4>
-                                <p class="game-desc">I served as the Project Manager for this system, which was our final project in PF102 - Event Driven Programming. It is designed to help users track their daily health metrics and maintain a balanced lifestyle through an intuitive and functional interface.</p>
-                            </div>
-                            <div class="game-video">
-                                <img src="images/healthylife.png" alt="HealthyLife Tracker System" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top center; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); filter: grayscale(0%) !important;">
-                            </div>
+                    <section class="reference-project-grid" aria-label="Collection projects">
+                    <article class="reference-project-card reference-project-card--featured" data-project-category="systems">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Capstone</span><span>System Design</span><span>QA</span></div>
+                            <h2>TraineeTrack System</h2>
+                            <p>A trainee and OJT platform that keeps milestones, performance tracking, and evaluation records in one workspace.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Project management &amp; QA</dd></div><div><dt>Focus</dt><dd>Trainee records, milestones, and evaluations</dd></div></dl>
+                            <a class="reference-project-link" href="https://trainee-track-latest.vercel.app/login" target="_blank" rel="noopener noreferrer">View project <i class='bx bx-right-arrow-alt'></i></a>
                         </div>
-                        <hr style="border: none; border-top: 1px solid var(--border-light); margin: 30px 0 25px;">
-                        <div class="game-buttons" style="justify-content: center;">
-                            <a href="https://healthylife-tracker-ft9qcvacnrb69uxqpm9ean.streamlit.app/" class="btn" style="text-decoration: none;">VIEW HERE</a>
-                            <a href="https://github.com/smiley966/HealthyLife-Tracker.git" class="btn btn-outline" style="text-decoration: none;">VIEW GITHUB REPO</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="work-category animate" data-animate-delay="0.3s" style="margin-top: 80px;">
-                    <h3 class="category-title">Game Development</h3>
-                    
-                    <div class="game-showcase">
-                        <!-- Memories of Alhambra (Video on Right) -->
-                        <div class="project-card">
-                            <div class="game-showcase-row">
-                                <div class="game-text">
-                                    <h4 class="game-title">MEMORIES OF ALHAMBRA</h4>
-                                    <p class="game-desc">A captivating 2D Top-Down Action-Adventure final project in Object Oriented Programming built using Java with custom assets, where I also served as a Game Tester. Explore the gameplay overview and immerse yourself in this unique gaming experience.</p>
-                                </div>
-                                <div class="game-video">
-                                    <video src="videos/G1.mp4" controls autoplay loop muted style="width: 100%; aspect-ratio: 16/9; object-fit: cover; background-color: #DDD0C8; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);"></video>
-                                </div>
-                            </div>
-                        </div>
+                        <figure class="reference-card-media"><img src="images/traineetrack.png" alt="TraineeTrack System interface"></figure>
+                    </article>
 
-                        <!-- Bantay Barangay: TaraDon! (Video on Left) -->
-                        <div class="project-card">
-                            <div class="game-showcase-row reverse">
-                                <div class="game-text">
-                                    <h4 class="game-title">Bantay Barangay: TaraDon!</h4>
-                                    <p class="game-desc">An exciting boss battle sequence for our project in Digital Game Design Development, where I served as a Game Tester, ensuring quality, finding bugs, and balancing the difficulty for an optimal player experience.</p>
-                                </div>
-                                <div class="game-video">
-                                    <video src="videos/taradon_demoreel.mp4" controls autoplay loop muted style="width: 100%; aspect-ratio: 16/9; object-fit: cover; background-color: #DDD0C8; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);"></video>
-                                </div>
-                            </div>
-                            <hr style="border: none; border-top: 1px solid var(--border-light); margin: 30px 0 25px;">
-                            <div class="game-buttons" style="justify-content: center;">
-                                <a href="https://elyjuh.itch.io/bantay-barangay-taradon" class="btn" style="text-decoration: none;">VIEW HERE</a>
-                                <a href="https://drive.google.com/drive/folders/1xSDKeqsV2aI9fzDoBvDLiDndPCjoXOFw" class="btn btn-outline" style="text-decoration: none;">DOWNLOAD HERE</a>
+                    <article class="reference-project-card" data-project-category="systems">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Project Management</span><span>Web System</span></div>
+                            <h2>Arta Survey Management System</h2>
+                            <p>A citizen-survey platform for gathering and reviewing data that can guide public-service decisions.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Project management</dd></div><div><dt>Focus</dt><dd>Survey collection and information review</dd></div></dl>
+                            <div class="reference-project-links">
+                                <a href="http://valcitizen.online/?i=1" target="_blank" rel="noopener noreferrer">View project <i class='bx bx-right-arrow-alt'></i></a>
+                                <a href="https://github.com/smiley966/Brothers-ARTA.git" target="_blank" rel="noopener noreferrer">Repository</a>
                             </div>
                         </div>
-                    </div>
-                </div>
-            <div class="work-category animate" data-animate-delay="0.4s" style="margin-top: 80px;">
-                <h3 class="category-title">Human Computer Interaction Projects</h3>
-                <div class="game-showcase">
-                    <div class="project-card">
-                        <div class="game-showcase-row">
-                            <div class="game-text">
-                                <h4 class="game-title">GLEEFLIX</h4>
-                                <p class="game-desc">A custom streaming platform UI design prototype built using Figma. This project was created to explore user-centric layout principles, focusing on intuitive navigation, clean aesthetics, and interactive elements to demonstrate effective human-computer interaction concepts.</p>
-                            </div>
-                            <div class="game-video" style="display: flex; justify-content: center;">
-                                <video src="videos/figmako.mp4" controls autoplay loop muted style="max-height: 550px; width: auto; max-width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);"></video>
+                        <figure class="reference-card-media"><img src="images/valcitizen.png" alt="Arta Survey Management System interface"></figure>
+                    </article>
+
+                    <article class="reference-project-card" data-project-category="systems">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Web Development</span><span>Backend</span></div>
+                            <h2>Daroobalgie Water Refilling Station</h2>
+                            <p>An information and ordering website with a functional backend for water-refilling operations.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Web development</dd></div><div><dt>Focus</dt><dd>Ordering flow and business operations</dd></div></dl>
+                            <div class="reference-project-links">
+                                <a href="https://daroobalgie.vercel.app/index.html" target="_blank" rel="noopener noreferrer">View project <i class='bx bx-right-arrow-alt'></i></a>
+                                <a href="https://github.com/smiley966/daroobalgie.git" target="_blank" rel="noopener noreferrer">Repository</a>
                             </div>
                         </div>
-                    </div>
-                </div>
-                </div>
-            <div class="work-category animate" data-animate-delay="0.5s" style="margin-top: 80px;">
-                <h3 class="category-title">Multimedia Projects</h3>
-                <div class="multimedia-grid">
-                    <div class="multimedia-item"><img src="images/W2.png" alt="Work 1"><div class="overlay"><span>Conceptual Art</span></div></div>
-                   <div class="multimedia-item"><img src="images/W5.jpg" alt="Work 5"><div class="overlay"><span>Design Spread</span></div></div>
-                    <div class="multimedia-item"><img src="images/W3.png" alt="Work 3"><div class="overlay"><span>Portfolio Cover</span></div></div>
-                    <div class="multimedia-item"><img src="images/W4.png" alt="Work 4"><div class="overlay"><span>Cafe Ad</span></div></div>
-                </div>
-            </div>
-            <div class="work-category animate" data-animate-delay="0.6s" style="margin-top: 80px;">
-                <h3 class="category-title">Networking Simulations</h3>
-                <div class="multimedia-grid">
-                    <div class="multimedia-item"><img src="images/N1.jpg" alt="Net 1"><div class="overlay"><span>Subnetwork Clusters</span></div></div>
-                    <div class="multimedia-item"><img src="images/N2.jpg" alt="Net 2"><div class="overlay"><span>Routing Paths</span></div></div>
-                    <div class="multimedia-item"><img src="images/N3.jpg" alt="Net 3"><div class="overlay"><span>Protocol Mapping</span></div></div>
-                    <div class="multimedia-item"><img src="images/N4.jpg" alt="Net 4"><div class="overlay"><span>Linear Topology</span></div></div>
-                    <div class="multimedia-item"><img src="images/N5.jpg" alt="Net 5"><div class="overlay"><span>Traffic Analysis</span></div></div>
-                    <div class="multimedia-item"><img src="images/N6.jpg" alt="Net 6"><div class="overlay"><span>Overview Model</span></div></div>
-                </div>
-            </div>
-            </section>
+                        <figure class="reference-card-media"><img src="images/daroobalgie.png" alt="Daroobalgie Water Refilling Station Website interface"></figure>
+                    </article>
 
-            <section id="demoreel" class="section-padding">     
-                <div class="video-box animate" data-animate-delay="0.2s">
-                    <h2 class="section-title text-center" style="font-size: 40px;">MY DEMO REEL</h2>
-                    <video controls autoplay loop muted src="videos/demoreelko.mp4" type="video/mp4"></video>
-                </div>
-            </section>
+                    <article class="reference-project-card" data-project-category="systems">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Project Management</span><span>Health Tech</span></div>
+                            <h2>HealthyLife Tracker System</h2>
+                            <p>A daily health tracker designed to make personal metrics and balanced routines easier to understand.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Project management</dd></div><div><dt>Focus</dt><dd>Personal metrics and routine-building</dd></div></dl>
+                            <div class="reference-project-links">
+                                <a href="https://healthylife-tracker-ft9qcvacnrb69uxqpm9ean.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i class='bx bx-right-arrow-alt'></i></a>
+                                <a href="https://github.com/smiley966/HealthyLife-Tracker.git" target="_blank" rel="noopener noreferrer">Repository</a>
+                            </div>
+                        </div>
+                        <figure class="reference-card-media"><img src="images/healthylife.png" alt="HealthyLife Tracker System interface"></figure>
+                    </article>
 
-            <div id="lightbox" class="lightbox">
-                <span class="close-btn">&times;</span>
-                <img id="lightbox-img" src="" alt="Full Image">
-            </div>
+                    <article class="reference-project-card" data-project-category="interactive">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Java</span><span>Game QA</span></div>
+                            <h2>Memories of Alhambra</h2>
+                            <p>A custom-asset 2D action-adventure built in Java with attention to gameplay quality and testing.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Game development &amp; testing</dd></div><div><dt>Focus</dt><dd>Gameplay flow, custom assets, and quality</dd></div></dl>
+                        </div>
+                        <figure class="reference-card-media reference-card-media--video"><video autoplay loop muted playsinline src="videos/G1.mp4"></video></figure>
+                    </article>
 
-            <footer> 
+                    <article class="reference-project-card" data-project-category="interactive">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Game Testing</span><span>Level Balance</span></div>
+                            <h2>Bantay Barangay: TaraDon!</h2>
+                            <p>Boss-battle testing focused on finding bugs and balancing difficulty for a better player experience.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Game tester</dd></div><div><dt>Focus</dt><dd>Bug discovery and difficulty balance</dd></div></dl>
+                            <div class="reference-project-links">
+                                <a href="https://elyjuh.itch.io/bantay-barangay-taradon" target="_blank" rel="noopener noreferrer">View project <i class='bx bx-right-arrow-alt'></i></a>
+                                <a href="https://drive.google.com/drive/folders/1xSDKeqsV2aI9fzDoBvDLiDndPCjoXOFw" target="_blank" rel="noopener noreferrer">Download</a>
+                            </div>
+                        </div>
+                        <figure class="reference-card-media reference-card-media--video"><video autoplay loop muted playsinline src="videos/taradon_demoreel.mp4"></video></figure>
+                    </article>
+
+                    <article class="reference-project-card" data-project-category="interactive">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Figma</span><span>HCI</span><span>Prototype</span></div>
+                            <h2>Gleeflix</h2>
+                            <p>A streaming-platform prototype exploring intuitive navigation and a more confident visual hierarchy.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>UX/UI prototyping</dd></div><div><dt>Focus</dt><dd>Navigation patterns and interface hierarchy</dd></div></dl>
+                        </div>
+                        <figure class="reference-card-media reference-card-media--portrait"><video autoplay loop muted playsinline src="videos/figmako.mp4"></video></figure>
+                    </article>
+
+                    <article class="reference-project-card" data-project-category="multimedia">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Visual Design</span><span>Creative Study</span></div>
+                            <h2>Graphic Studies</h2>
+                            <p>A small selection of visual experiments, from conceptual work to promotional design.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Visual design</dd></div><div><dt>Focus</dt><dd>Conceptual art and advertisement design</dd></div></dl>
+                        </div>
+                        <figure class="reference-card-media reference-card-media--split">
+                            <img src="images/W2.png" alt="Conceptual art project">
+                            <img src="images/W4.png" alt="Café advertisement design">
+                        </figure>
+                    </article>
+
+                    <article class="reference-project-card reference-project-card--wide" data-project-category="networking">
+                        <div class="reference-card-content">
+                            <div class="reference-tags"><span>Networking</span><span>Technical Simulations</span></div>
+                            <h2>Networking Exercises</h2>
+                            <p>Six practical simulations documenting core networking concepts through visual technical exercises.</p>
+                            <dl class="project-inline-facts"><div><dt>Role</dt><dd>Network simulation</dd></div><div><dt>Focus</dt><dd>Topology, routing, protocols, and traffic analysis</dd></div></dl>
+                        </div>
+                        <figure class="reference-card-media reference-card-media--network">
+                            <img src="images/N1.jpg" alt="Subnetwork clusters simulation">
+                            <img src="images/N2.jpg" alt="Routing paths simulation">
+                            <img src="images/N3.jpg" alt="Protocol mapping simulation">
+                            <img src="images/N4.jpg" alt="Linear topology simulation">
+                            <img src="images/N5.jpg" alt="Traffic analysis simulation">
+                            <img src="images/N6.jpg" alt="Overview model simulation">
+                        </figure>
+                    </article>
+
+                    </section>
+
+                    <section class="reference-closing">
+                        <p>More work is on the way.</p>
+                        <a href="contact.html">Let’s work together <i class='bx bx-right-arrow-alt'></i></a>
+                    </section>
+                </section>
+            </main>
+
+            <footer>
                 <div class="icons">
                     <a href="https://www.instagram.com/rafaelsanoza/" target="_blank"><i class='bx bxl-instagram'></i></a>
                     <a href="https://www.facebook.com/10110010r" target="_blank"><i class='bx bxl-facebook'></i></a>
@@ -201,7 +228,6 @@
                     <a href="https://github.com/smiley966" target="_blank"><i class='bx bxl-github'></i></a>
                     <a href="https://www.linkedin.com/in/rafael-sañoza-83b791391" target="_blank"><i class='bx bxl-linkedin'></i></a>
                 </div>
-                
                 <ul class="footerInfo">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -209,10 +235,9 @@
                     <li><a href="ojt.html">OJT</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
-                
                 <p>&copy; Copyright 2026 Rafael Sañoza | All Rights Reserved</p>
             </footer>
         </div>
         <script src="script.js"></script>
-    </body>         
+    </body>
 </html>
