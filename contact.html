@@ -39,15 +39,17 @@
                         <p>Let's build something extraordinary together. Book a call or drop a message below.</p>
                     </div>
                     <div class="contact-right">
-                        <form action="https://formsubmit.co/sanozarafael966@gmail.com" method="POST" class="sleek-form" id="contact-form">
+                        <form action="https://api.web3forms.com/submit" method="POST" class="sleek-form" id="contact-form">
+                            <input type="hidden" name="access_key" value="3fd58740-5c81-4fa4-b6a7-0107513952be">
+                            <input type="hidden" name="from_name" value="Rafael Sañoza Portfolio">
+                            <input type="hidden" name="subject" value="New portfolio contact message">
                             <div class="input-row">
                                 <input type="text" name="name" placeholder="YOUR NAME" required>
                                 <input type="email" id="email-input" name="email" placeholder="EMAIL ADDRESS" required>
                             </div>
                             <span id="email-error" class="form-error"></span>
-                            <input type="text" name="subject" placeholder="SUBJECT">
+                            <input type="text" name="message_subject" placeholder="SUBJECT">
                             <textarea name="message" placeholder="TELL ME ABOUT YOUR PROJECT" rows="4" required></textarea>
-                            <input type="hidden" name="_captcha" value="false">
                             <button type="submit" class="btn primary">INITIATE CONTACT <i class='bx bx-right-arrow-alt'></i></button>
                         </form>
                     </div>

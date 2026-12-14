@@ -431,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return; // Stop execution here
       }
 
-      // If valid, submit via AJAX (fetch) to Supabase
+      // If valid, submit directly to the Web3Forms contact API.
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalBtnText = submitBtn.innerHTML;
       submitBtn.innerHTML = 'TRANSMITTING... <i class="bx bx-loader-alt bx-spin"></i>';
@@ -440,27 +440,27 @@ document.addEventListener('DOMContentLoaded', () => {
       // Extract form data
       const formData = new FormData(contactForm);
       
-      // === FORMSUBMIT.CO CONFIGURATION ===
-      const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/sanozarafael966@gmail.com'; 
+      const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
-      fetch(FORMSUBMIT_URL, {
+      fetch(WEB3FORMS_URL, {
         method: 'POST',
         headers: {
             'Accept': 'application/json'
         },
         body: formData
       })
-      .then(response => {
-        if (response.ok) {
-            document.getElementById('success-popup').classList.add('active');
-            contactForm.reset();
-        } else {
-            alert('Something went wrong with the server. Please try again.');
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'The message could not be sent.');
         }
+
+        document.getElementById('success-popup').classList.add('active');
+        contactForm.reset();
       })
       .catch(error => {
         console.error('Error:', error);
-        alert('Network error. Please check your connection.');
+        alert(error.message || 'Network error. Please check your connection.');
       })
       .finally(() => {
         submitBtn.innerHTML = originalBtnText;
