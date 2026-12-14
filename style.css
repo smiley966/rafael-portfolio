@@ -6893,3 +6893,14 @@ body.modal-open {
         min-height: 44px;
     }
 }
+
+/* Keep the OJT work heading together on desktop without compromising mobile. */
+@media (min-width: 781px) {
+    .ojt-section-heading {
+        max-width: none;
+    }
+
+    .ojt-section-heading h2 {
+        white-space: nowrap;
+    }
+}
