@@ -494,11 +494,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const collectionLanding = document.getElementById('project-collections');
   const collectionDetail = document.getElementById('collection-detail');
   const collectionBack = document.querySelector('.collection-back');
+  const projectIntro = document.querySelector('.reference-intro');
   const collectionLabel = document.querySelector('[data-collection-label]');
   const collectionTitle = document.querySelector('[data-collection-title]');
   const collectionDescription = document.querySelector('[data-collection-description]');
 
-  if (!collectionButtons.length || !projectCards.length || !collectionLanding || !collectionDetail || !collectionBack) return;
+  if (!collectionButtons.length || !projectCards.length || !collectionLanding || !collectionDetail || !collectionBack || !projectIntro) return;
 
   const collections = {
     systems: {
@@ -534,6 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     collectionLabel.textContent = collection.label;
     collectionTitle.textContent = collection.title;
     collectionDescription.textContent = collection.description;
+    projectIntro.hidden = true;
     collectionLanding.hidden = true;
     collectionDetail.hidden = false;
     collectionDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -542,6 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const showAllCollections = () => {
     collectionDetail.hidden = true;
     collectionLanding.hidden = false;
+    projectIntro.hidden = false;
     collectionLanding.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
