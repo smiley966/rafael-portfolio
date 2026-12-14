@@ -6579,6 +6579,11 @@ body.modal-open {
     margin-top: 22px;
 }
 
+/* The intro's grid layout must not override its hidden state. */
+.reference-intro[hidden] {
+    display: none !important;
+}
+
 /* Light case-study media panels and restored project actions. */
 .collection-detail .reference-card-media,
 .collection-detail .reference-card-media--network,
