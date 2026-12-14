@@ -809,6 +809,61 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+  const caseFiles = document.querySelector('.ojt-case-files');
+  if (!caseFiles) return;
+
+  const tabs = Array.from(caseFiles.querySelectorAll('[data-ojt-case-target]'));
+  const panels = Array.from(caseFiles.querySelectorAll('.ojt-case-file'));
+  const previous = caseFiles.querySelector('[data-ojt-case-previous]');
+  const next = caseFiles.querySelector('[data-ojt-case-next]');
+  const current = caseFiles.querySelector('[data-ojt-current-case]');
+
+  if (!tabs.length || !panels.length) return;
+
+  let activeIndex = 0;
+
+  const showCase = (index, focusTab = false) => {
+    activeIndex = (index + tabs.length) % tabs.length;
+    const activeTab = tabs[activeIndex];
+    const activePanelId = activeTab.dataset.ojtCaseTarget;
+
+    tabs.forEach((tab) => {
+      const isActive = tab === activeTab;
+      tab.classList.toggle('is-active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+
+    panels.forEach((panel) => {
+      const isActive = panel.id === activePanelId;
+      panel.hidden = !isActive;
+      panel.classList.toggle('is-active', isActive);
+    });
+
+    if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
+    if (focusTab) activeTab.focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showCase(index));
+    tab.addEventListener('keydown', (event) => {
+      const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+
+      event.preventDefault();
+      if (event.key === 'Home') showCase(0, true);
+      else if (event.key === 'End') showCase(tabs.length - 1, true);
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') showCase(activeIndex + 1, true);
+      else showCase(activeIndex - 1, true);
+    });
+  });
+
+  previous?.addEventListener('click', () => showCase(activeIndex - 1));
+  next?.addEventListener('click', () => showCase(activeIndex + 1));
+  showCase(activeIndex);
+});
+
 // GRAPHIC STUDIES IMAGE HOLD PREVIEW
 document.addEventListener('DOMContentLoaded', () => {
   const graphicPanels = document.querySelectorAll('.collection-detail .reference-card-media--split');

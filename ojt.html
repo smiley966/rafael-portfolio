@@ -113,71 +113,82 @@
                             <p>A focused record of the assignments that shaped my OJT experience. Detailed project work remains on the Projects page; this section shows the professional process behind it.</p>
                         </div>
 
-                        <ol class="ojt-timeline">
-                            <li class="ojt-timeline-item animate" data-animate-delay="0.1s">
-                                <div class="ojt-timeline-meta"><span>01</span><p>June – July</p></div>
-                                <article class="ojt-timeline-card">
-                                    <div class="ojt-card-icon"><i class='bx bx-search-alt-2'></i></div>
-                                    <div>
+                        <div class="ojt-case-files animate" data-animate-delay="0.1s">
+                            <div class="ojt-case-tabs" role="tablist" aria-label="OJT work areas">
+                                <button class="ojt-case-tab is-active" type="button" role="tab" id="ojt-tab-qa" aria-selected="true" aria-controls="ojt-case-qa" data-ojt-case-target="ojt-case-qa"><span>01</span>Quality assurance</button>
+                                <button class="ojt-case-tab" type="button" role="tab" id="ojt-tab-interface" aria-selected="false" aria-controls="ojt-case-interface" data-ojt-case-target="ojt-case-interface"><span>02</span>Interface work</button>
+                                <button class="ojt-case-tab" type="button" role="tab" id="ojt-tab-verification" aria-selected="false" aria-controls="ojt-case-verification" data-ojt-case-target="ojt-case-verification"><span>03</span>Client testing</button>
+                                <button class="ojt-case-tab" type="button" role="tab" id="ojt-tab-docs" aria-selected="false" aria-controls="ojt-case-docs" data-ojt-case-target="ojt-case-docs"><span>04</span>Documentation</button>
+                            </div>
+
+                            <div class="ojt-case-panels">
+                                <article class="ojt-case-file is-active" id="ojt-case-qa" role="tabpanel" aria-labelledby="ojt-tab-qa">
+                                    <div class="ojt-case-file__index"><span>01</span><p>June – July</p></div>
+                                    <div class="ojt-case-file__content">
                                         <p class="ojt-card-label">Quality assurance</p>
                                         <h3>Mapped LMS behavior through functional testing.</h3>
-                                        <p>Tested SAP Business One learning modules, recorded defects and observations, then created structured test cases with visual evidence for review.</p>
-                                        <ul class="ojt-detail-list">
-                                            <li>Module and workflow checks</li>
-                                            <li>Issue logging with test evidence</li>
-                                        </ul>
+                                        <p class="ojt-case-file__summary">Tested SAP Business One learning modules, recorded defects and observations, then created structured test cases with visual evidence for review.</p>
+                                        <div class="ojt-case-file__details">
+                                            <div><span>Goal</span><p>Check each learning flow from task entry through completion.</p></div>
+                                            <div><span>Tools</span><p>SAP Business One LMS, test cases, and evidence logs.</p></div>
+                                            <div><span>Outcome</span><p>Clear issue records and test evidence ready for review.</p></div>
+                                        </div>
+                                        <ul class="ojt-detail-list"><li>Module and workflow checks</li><li>Issue logging with test evidence</li></ul>
                                     </div>
                                 </article>
-                            </li>
 
-                            <li class="ojt-timeline-item animate" data-animate-delay="0.15s">
-                                <div class="ojt-timeline-meta"><span>02</span><p>July – August</p></div>
-                                <article class="ojt-timeline-card">
-                                    <div class="ojt-card-icon"><i class='bx bx-window-alt'></i></div>
-                                    <div>
+                                <article class="ojt-case-file" id="ojt-case-interface" role="tabpanel" aria-labelledby="ojt-tab-interface" hidden>
+                                    <div class="ojt-case-file__index"><span>02</span><p>July – August</p></div>
+                                    <div class="ojt-case-file__content">
                                         <p class="ojt-card-label">Interface implementation</p>
                                         <h3>Built and refined interactive SAP Business One training interfaces.</h3>
-                                        <p>Turned approved reference layouts into organized, clickable simulation modals, improving buttons, tabs, interactions, and the underlying HTML, CSS, and JavaScript structure.</p>
-                                        <ul class="ojt-detail-list">
-                                            <li>Reusable interface components</li>
-                                            <li>Interactive learning simulations</li>
-                                        </ul>
+                                        <p class="ojt-case-file__summary">Turned approved reference layouts into organized, clickable simulation modals, improving buttons, tabs, interactions, and the underlying HTML, CSS, and JavaScript structure.</p>
+                                        <div class="ojt-case-file__details">
+                                            <div><span>Goal</span><p>Make training paths simple to follow and easy to reuse.</p></div>
+                                            <div><span>Tools</span><p>HTML, CSS, JavaScript, and approved interface references.</p></div>
+                                            <div><span>Outcome</span><p>Reusable interactive components for guided learning.</p></div>
+                                        </div>
+                                        <ul class="ojt-detail-list"><li>Reusable interface components</li><li>Interactive learning simulations</li></ul>
                                     </div>
                                 </article>
-                            </li>
 
-                            <li class="ojt-timeline-item animate" data-animate-delay="0.2s">
-                                <div class="ojt-timeline-meta"><span>03</span><p>September – October</p></div>
-                                <article class="ojt-timeline-card">
-                                    <div class="ojt-card-icon"><i class='bx bx-check-shield'></i></div>
-                                    <div>
+                                <article class="ojt-case-file" id="ojt-case-verification" role="tabpanel" aria-labelledby="ojt-tab-verification" hidden>
+                                    <div class="ojt-case-file__index"><span>03</span><p>September – October</p></div>
+                                    <div class="ojt-case-file__content">
                                         <p class="ojt-card-label">System verification</p>
                                         <h3>Verified business workflows in a local test environment.</h3>
-                                        <p>Configured client systems with Visual Studio and MySQL Workbench, then tested sales, purchasing, approvals, inventory, service, calculations, and SAP data synchronization.</p>
-                                        <ul class="ojt-detail-list">
-                                            <li>Functional, integration, and regression testing</li>
-                                            <li>Data checks, validation review, and bug retesting</li>
-                                        </ul>
+                                        <p class="ojt-case-file__summary">Configured client systems with Visual Studio and MySQL Workbench, then tested sales, purchasing, approvals, inventory, service, calculations, and SAP data synchronization.</p>
+                                        <div class="ojt-case-file__details">
+                                            <div><span>Goal</span><p>Confirm that connected modules and data worked together reliably.</p></div>
+                                            <div><span>Tools</span><p>Visual Studio, MySQL Workbench, and SAP data synchronization.</p></div>
+                                            <div><span>Outcome</span><p>Retested fixes with more confidence in workflow and data quality.</p></div>
+                                        </div>
+                                        <ul class="ojt-detail-list"><li>Functional, integration, and regression testing</li><li>Data checks, validation review, and bug retesting</li></ul>
                                     </div>
                                 </article>
-                            </li>
 
-                            <li class="ojt-timeline-item animate" data-animate-delay="0.25s">
-                                <div class="ojt-timeline-meta"><span>04</span><p>October – November</p></div>
-                                <article class="ojt-timeline-card">
-                                    <div class="ojt-card-icon"><i class='bx bx-file-blank'></i></div>
-                                    <div>
+                                <article class="ojt-case-file" id="ojt-case-docs" role="tabpanel" aria-labelledby="ojt-tab-docs" hidden>
+                                    <div class="ojt-case-file__index"><span>04</span><p>October – November</p></div>
+                                    <div class="ojt-case-file__content">
                                         <p class="ojt-card-label">Documentation &amp; reporting</p>
                                         <h3>Made technical work easier to use and reference.</h3>
-                                        <p>Contributed to the Keisan HRIS and Payroll System User Guide and completed a receipt-style Crystal Report connected to a project database.</p>
-                                        <ul class="ojt-detail-list">
-                                            <li>User-guide content for reports and setup modules</li>
-                                            <li>Database-backed Crystal Reports output</li>
-                                        </ul>
+                                        <p class="ojt-case-file__summary">Contributed to the Keisan HRIS and Payroll System User Guide and completed a receipt-style Crystal Report connected to a project database.</p>
+                                        <div class="ojt-case-file__details">
+                                            <div><span>Goal</span><p>Turn working systems into practical reference material.</p></div>
+                                            <div><span>Tools</span><p>Keisan HRIS, Crystal Reports, and the project database.</p></div>
+                                            <div><span>Outcome</span><p>A clearer user guide and a working database-backed report.</p></div>
+                                        </div>
+                                        <ul class="ojt-detail-list"><li>User-guide content for reports and setup modules</li><li>Database-backed Crystal Reports output</li></ul>
                                     </div>
                                 </article>
-                            </li>
-                        </ol>
+                            </div>
+
+                            <div class="ojt-case-navigation" aria-label="Case file navigation">
+                                <button type="button" class="ojt-case-step" data-ojt-case-previous><i class='bx bx-left-arrow-alt'></i> Previous</button>
+                                <p><span data-ojt-current-case>01</span> / 04</p>
+                                <button type="button" class="ojt-case-step" data-ojt-case-next>Next <i class='bx bx-right-arrow-alt'></i></button>
+                            </div>
+                        </div>
                     </section>
 
                     <section class="ojt-practice animate" data-animate-delay="0.25s" aria-labelledby="ojt-practice-title">
